@@ -6,9 +6,9 @@ To build the JavaScript edition, you must have installed Apache Ant 1.7+.
 
 Go in the root directory of the org.restlet.js project and enter the following command:
 
-ant build.browser
+    ant build.browser
 
 If you build the distribution for tests, you can use the following command. The latter builds the distribution and directly copy then the target file under the tests project:
 
-install.browser.for.tests
+    install.browser.for.tests
 
