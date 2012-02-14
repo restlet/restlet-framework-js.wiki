@@ -1,1 +1,0 @@
-Welcome to the restlet-framework-js wiki!
