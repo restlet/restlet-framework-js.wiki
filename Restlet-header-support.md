@@ -1,6 +1,6 @@
 You can find here which headers are currently supported by the Restlet JS editions for both request and response.
 
-## Request
+## Request headers
 
 ### Accept (browser: yes) - by default */*
 
@@ -56,4 +56,5 @@ Using the ClientInfo class:
 ### Custom headers (browser: supported)
 
 ### HEADER_PROXY_AUTHORIZATION (not supported yet)
-## Response
+
+## Response headers
