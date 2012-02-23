@@ -16,4 +16,44 @@ Using the ClientResource class:
 
 For the browser edition, if nothing is specified, the default accepted media types of the browser are used.
 
+### HEADER_ACCEPT_CHARSET
+
+Using the ClientInfo class:
+
+    var clientInfo = request.getClientInfo();
+    clientInfo.clientInfo.getAcceptedCharsets().push(Charset.UTF_8);
+
+### HEADER_ACCEPT_ENCODING
+
+### HEADER_ACCEPT_LANGUAGE
+
+### HEADER_FROM
+
+### HEADER_HOST (not supported yet)
+
+### HEADER_IF_MATCH (not supported yet)
+
+### HEADER_IF_NONE_MATCH (not supported yet)
+
+### HEADER_IF_MODIFIED_SINCE (not supported yet)
+
+### HEADER_IF_RANGE (not supported yet)
+
+### HEADER_IF_UNMODIFIED_SINCE (not supported yet)
+
+### HEADER_MAX_FORWARDS (not supported yet)
+
+### HEADER_RANGE (not supported yet)
+
+### HEADER_REFERRER
+
+### HEADER_USER_AGENT
+
+### HEADER_COOKIE (not supported yet)
+
+### HEADER_AUTHORIZATION (not supported yet)
+
+### Custom headers (browser: supported)
+
+### HEADER_PROXY_AUTHORIZATION (not supported yet)
 ## Response
