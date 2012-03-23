@@ -55,6 +55,15 @@ Using the ClientInfo class:
 
 ### Custom headers (browser: supported)
 
+Using the ClientResource or Request class through request attributes:
+
+    var additionalHeaders = clientResource.getRequestAttributes()[HeaderConstants.ATTRIBUTE_HEADERS];
+    if (additionalHeaders==null) {
+        additionalHeaders = new Series();
+        clientResource.getRequestAttributes()[HeaderConstants.ATTRIBUTE_HEADERS] = additionalHeaders;
+    }
+    additionalHeaders.set("MyHeader", "MyValue");
+
 ### HEADER_PROXY_AUTHORIZATION (not supported yet)
 
 ## Response headers
