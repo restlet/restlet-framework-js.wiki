@@ -10,5 +10,5 @@ Go in the root directory of the org.restlet.js project and enter the following c
 
 If you build the distribution for tests, you can use the following command. The latter builds the distribution and directly copy then the target file under the tests project:
 
-    install.browser.for.tests
+    ant install.browser.for.tests
 
