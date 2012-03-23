@@ -31,15 +31,30 @@ Using the ClientInfo class:
 
 ### HEADER_HOST (not supported yet)
 
-### HEADER_IF_MATCH (not supported yet)
+### HEADER_IF_MATCH (browser: yes)
 
-### HEADER_IF_NONE_MATCH (not supported yet)
+    var conditions = clientResource.getRequest().getConditions();
+    conditions.getMatch().push("match");
 
-### HEADER_IF_MODIFIED_SINCE (not supported yet)
+### HEADER_IF_NONE_MATCH (browser: yes)
 
-### HEADER_IF_RANGE (not supported yet)
+    var conditions = clientResource.getRequest().getConditions();
+    conditions.getNoneMatch().push("nonematch");
 
-### HEADER_IF_UNMODIFIED_SINCE (not supported yet)
+### HEADER_IF_MODIFIED_SINCE (browser: yes)
+
+    var conditions = clientResource.getRequest().getConditions();
+    conditions.setModifiedSince(new Date());
+
+### HEADER_IF_RANGE (browser: yes)
+
+    var conditions = clientResource.getRequest().getConditions();
+    conditions.setRangeTag(new Tag("range"));
+
+### HEADER_IF_UNMODIFIED_SINCE (browser: yes)
+
+    var conditions = clientResource.getRequest().getConditions();
+    conditions.setUnmodifiedSince(new Date());
 
 ### HEADER_MAX_FORWARDS (not supported yet)
 
