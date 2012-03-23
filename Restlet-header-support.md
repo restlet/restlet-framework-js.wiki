@@ -2,7 +2,7 @@ You can find here which headers are currently supported by the Restlet JS editio
 
 ## Request headers
 
-### Accept (browser: yes) - by default */*
+### Accept (browser: yes) - by default \*/\*
 
 Using the ClientInfo class:
 
