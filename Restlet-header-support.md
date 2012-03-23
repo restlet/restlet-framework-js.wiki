@@ -43,7 +43,7 @@ Using the ClientInfo class:
 
 ### HEADER_MAX_FORWARDS (not supported yet)
 
-### HEADER_RANGE (browser: supported)
+### HEADER_RANGE (browser: yes)
 
     var clientResource = new ClientResource(...);
     clientResource.getRequest().setRanges([new Range(10, 30), new Range(11, 31)]);
