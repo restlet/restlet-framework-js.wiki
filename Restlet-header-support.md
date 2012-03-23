@@ -66,4 +66,41 @@ Using the ClientResource or Request class through request attributes:
 
 ### HEADER_PROXY_AUTHORIZATION (not supported yet)
 
+## Request entity headers
+
+### HEADER_CONTENT_LENGTH (browser: yes)
+
+### HEADER_CONTENT_ENCODING (browser: yes)
+
+### HEADER_CONTENT_LANGUAGE (browser: yes)
+
+### HEADER_CONTENT_LOCATION (browser: yes)
+
+### HEADER_CONTENT_RANGE (browser: yes)
+
+    var jsonRepresentation = new JsonRepresentation(obj);
+    jsonRepresentation.setRange(new Range(10, 30));
+
+### HEADER_CONTENT_TYPE (browser: yes)
+
+### HEADER_EXPIRES (browser: yes)
+
+### HEADER_LAST_MODIFIED (browser: yes)
+
+### HEADER_ETAG (browser: yes)
+
+    var jsonRepresentation = new JsonRepresentation(obj);
+    jsonRepresentation.setTag(new Tag("TAG"));
+
+### HEADER_CONTENT_DISPOSITION (browser: yes)
+
+## Request general headers
+
+### HEADER_CACHE_CONTROL (browser: not supported yet)
+
+### HEADER_VIA (browser: not supported yet)
+
+### HEADER_WARNING (browser: not supported yet)
+
+
 ## Response headers
