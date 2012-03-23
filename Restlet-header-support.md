@@ -7,7 +7,7 @@ You can find here which headers are currently supported by the Restlet JS editio
 Using the ClientInfo class:
 
     var clientInfo = request.getClientInfo();
-    clientInfo.clientInfo.getAcceptedMediaTypes().push(MediaType.APPLICATION_JSON);
+    clientInfo.getAcceptedMediaTypes().push(MediaType.APPLICATION_JSON);
 
 Using the ClientResource class:
 
