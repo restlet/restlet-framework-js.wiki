@@ -48,6 +48,12 @@ Using the ClientInfo class:
     var clientResource = new ClientResource(...);
     clientResource.getRequest().setRanges([new Range(10, 30), new Range(11, 31)]);
 
+or 
+
+    var clientResource = new ClientResource(...);
+    clientResource.getRequest().getRanges().push(new Range(10, 30));
+    clientResource.getRequest().getRanges().push(new Range(11, 31));
+
 ### HEADER_REFERRER
 
 ### HEADER_USER_AGENT
