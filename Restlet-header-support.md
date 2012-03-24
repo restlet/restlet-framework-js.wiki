@@ -75,6 +75,12 @@ or
 
 ### HEADER_COOKIE (not supported yet)
 
+The use of this header isn't well supported by XMLHttpObject. See the following links:
+- http://support.microsoft.com/kb/234486/fr
+
+    var clientResource = new ClientResource(...);
+    clientResource.getRequest().getCookies().add(new Cookie("Name", "Value"));
+
 ### HEADER_AUTHORIZATION (not supported yet)
 
 ### Custom headers (browser: supported)
