@@ -5,7 +5,7 @@
 
 ## Using Restlet to make requests
 
-Executing a simple GET request and getting the result content as String.
+### Executing a simple GET request and getting the result content as String.
 
     var clientResource = new ClientResource("/contact/1");
     clientResource.get(function(representation) {
@@ -13,7 +13,7 @@ Executing a simple GET request and getting the result content as String.
         (...)
     });
 
-Executing a simple GET request and getting the result content as object.
+### Executing a simple GET request and getting the result content as object.
 
     var clientResource = new ClientResource("/contact/1");
     clientResource.get(function(representation) {
@@ -22,7 +22,7 @@ Executing a simple GET request and getting the result content as object.
         (...)
     });
 
-Content negociation
+### Using content negociation
 
     var clientResource = new ClientResource("/contact/1");
     clientResource.get(function(representation) {
@@ -30,3 +30,17 @@ Content negociation
         (...)
     }, MediaType.APPLICATION_JSON);
 
+### Sending content in a simple PUT request
+
+    var clientResource = new ClientResource("/contact/1");
+    var contact = {
+             id: "1",
+             lastName: "lastName",
+             firstName: "firstName"
+    }
+    var jsonRepresentation = new JsonRepresentation(contact);
+    clientResource.put(jsonRepresentation, function(representation) {
+        var jsonRepresentation = new JsonRepresentation(representation);
+        var obj = jsonRepresentation.getObject();
+        (...)
+    }, MediaType.APPLICATION_JSON);
