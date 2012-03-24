@@ -75,7 +75,7 @@ or
 
 ### HEADER_COOKIE (not supported yet)
 
-The use of this header isn't well supported by XMLHttpObject. See the following links:
+The use of this header isn't well supported by XMLHttpObject. See the following links:<br/>
 - http://support.microsoft.com/kb/234486/fr
 
     var clientResource = new ClientResource(...);
