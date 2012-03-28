@@ -4,7 +4,13 @@ This page corresponds to the global documentation regarding the development of t
 
 This section provides some hints regarding Restlet processing usable for the development of the JavaScript edition. The latter follows the same processing as the Java editions adapted to the JavaScript language.
 
-### Client support
+### Client-side support
+
+TODO
+
+### Server-side support
+
+TODO
 
 ## Specificities
 
