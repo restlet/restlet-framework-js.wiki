@@ -15,10 +15,21 @@
 
 ### Executing a simple GET request and getting the result content as object.
 
+Using JSON format for data:
+
     var clientResource = new ClientResource("/contact/1");
     clientResource.get(function(representation) {
         var jsonRepresentation = new JsonRepresentation(representation);
         var obj = jsonRepresentation.getObject();
+        (...)
+    });
+
+Using XML format for data:
+
+    var clientResource = new ClientResource("/contact/1");
+    clientResource.get(function(representation) {
+        var xmlRepresentation = new XmlRepresentation(representation);
+        var obj = xmlRepresentation.getObject();
         (...)
     });
 
