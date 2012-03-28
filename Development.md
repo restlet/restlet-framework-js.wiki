@@ -20,6 +20,15 @@ Since the JavaScript language doesn't work exactly as Java, some parts of the Re
 
 An handler has been added on the Engine class to have access to request / response content when a request is executed. The used connector provides these hints only using primitive types like string and integer.
 
+    Engine.getInstance().setDebugHandler({
+        beforeSendingRequest: function(url, method, headers, data) {
+            (...)
+        },
+        afterReceivedResponse: function(status, statusCode, headers, data) {
+            (...)
+        }
+    });
+
 ### Header writers
 
 TODO
