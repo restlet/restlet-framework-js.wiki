@@ -22,6 +22,8 @@ An handler has been added on the Engine class to have access to request / respon
 
 ### Header writers
 
+TODO
+
 ## Distribution building
 
 The JavaScript edition is to build distributions for different environments such as browsers or Node.js. It leverages the features of the Restlet forge to comment / uncomment necessary portions of code and provides a build script to create distribution file(s).
