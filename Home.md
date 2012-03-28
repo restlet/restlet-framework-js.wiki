@@ -9,3 +9,7 @@ Documentations of Restlet JS, the Restlet port to JavaScript for browsers and No
 ## Development documentations
 
 [General development](https://github.com/restlet/restlet-framework-js/wiki/Development)
+
+[Development for browsers](https://github.com/restlet/restlet-framework-js/wiki/Development-for-browsers)
+
+[Development for Node.js](https://github.com/restlet/restlet-framework-js/wiki/Development-for-Node.js)
