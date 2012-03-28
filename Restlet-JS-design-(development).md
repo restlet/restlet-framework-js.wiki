@@ -1,1 +1,0 @@
-Here are some design diagrams helpful when implementing the Restlet JS distribution.
