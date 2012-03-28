@@ -31,7 +31,11 @@ An handler has been added on the Engine class to have access to request / respon
 
 ### Header writers
 
-TODO
+Since JavaScript doesn't support signature for functions / methods, append methods of header writers were renamed according to the arguments they accept:
+
+* appendObject - for append method that handles a non primitive argument.
+* appendCollection - for append method that handles a list of non primitve argument.
+* appendValue - for append method that handles primitive arguments.
 
 ## Distribution building
 
