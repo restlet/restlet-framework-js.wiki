@@ -1,0 +1,38 @@
+This page corresponds to the global documentation regarding the development of the JavaScript edition.
+
+## Processing hints
+
+This section provides some hints regarding Restlet processing usable for the development of the JavaScript edition. The latter follows the same processing as the Java editions adapted to the JavaScript language.
+
+### Client support
+
+## Specificities
+
+Since the JavaScript language doesn't work exactly as Java, some parts of the Restlet framework are adapted. This section lists all these specificities.
+
+### Request / response debugging handler
+
+An handler has been added on the Engine class to have access to request / response content when a request is executed. The used connector provides these hints only using primitive types like string and integer.
+
+### Header writers
+
+## Distribution building
+
+The JavaScript edition is to build distributions for different environments such as browsers or Node.js. It leverages the features of the Restlet forge to comment / uncomment necessary portions of code and provides a build script to create distribution file(s).
+
+To build the JavaScript edition, you must have installed Apache Ant 1.7+.
+
+### Building for browsers
+
+Go in the root directory of the org.restlet.js project and enter the following command:
+
+    ant build.browser
+
+If you build the distribution for tests, you can use the following command. The latter builds the distribution and directly copy then the target file under the tests project:
+
+    ant install.browser.for.tests
+
+
+### Building for Node.js
+
+TODO
