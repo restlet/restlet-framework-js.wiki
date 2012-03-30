@@ -55,3 +55,17 @@ Using XML format for data:
         var obj = jsonRepresentation.getObject();
         (...)
     }, MediaType.APPLICATION_JSON);
+
+### Using JSONP to make GET request
+
+    var url= "http://query.yahooapis.com/v1/public/yql";
+    var clientResource = new ClientResource(url);
+    clientResource.addQueryParameter("q", "select * from weather.forecast where location=10504");
+    clientResource.addQueryParameter("format", "json");
+
+    clientResource.get(function(representation) {
+        var obj = representation.getObject();
+        (...)
+    }, MediaType.APPLICATION_JSONP);
+
+In this case, the provided representation to the call is a JsonRepresentation and the response content can be reached through its getObject. Be aware that, when using JSONP, you can't use the header support of Restlet.
