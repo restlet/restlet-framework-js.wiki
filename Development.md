@@ -53,6 +53,7 @@ If you build the distribution for tests, you can use the following command. The 
 
     ant install.browser.for.tests
 
+We can notice that there are problems when using the Closure Compiler with Restlet JS. In fact, the compiler already provides Range and Metadata classes in externs (fileapi.js and w3c_range.js). To make build, we need to keep these two files in externs.zip but empty them. Doing that, the compilation level simple works but it remains problems with the advanced level.
 
 ### Building for Node.js
 
