@@ -41,14 +41,14 @@ Restlet-data only uses restlet-engine through the CacheDirective class and its s
 
 For the latter cycle, this can be solved by putting the HeaderConstants class in the restlet-util module. The building classes need to be updates in order to support adding of a single class (include/exclude). Following snippet describes example of such approach:
 
-core=org.restlet
-data=org.restlet.data
-engine=org.restlet.engine,org.restlet.engine.adapter,org.restlet.engine.headers,org.restlet.engine.util
-engine.excludes=org.restlet.engine.headers.HeaderConstants
-representation=org.restlet.representation
-resource=org.restlet.resource
-util=org.restlet.util
-util.includes=org.restlet.engine.headers.HeaderConstants
+    core=org.restlet
+    data=org.restlet.data
+    engine=org.restlet.engine,org.restlet.engine.adapter,org.restlet.engine.headers,org.restlet.engine.util
+    engine.excludes=org.restlet.engine.headers.HeaderConstants
+    representation=org.restlet.representation
+    resource=org.restlet.resource
+    util=org.restlet.util
+    util.includes=org.restlet.engine.headers.HeaderConstants
 
 Here are some pointers regarding cyclic dependencies in Nodejs:
 
