@@ -1,6 +1,13 @@
 ## Sub-modules organization
 
-TODO
+Here are the organization in modules for the Nodejs distribution of Restlet:
+
+* restlet-core - All classes in the package org.restlet.
+* restlet-data - All classes in the package org.restlet.data.
+* restlet-engine - All classes in the package org.restlet.engine and its sub-packages.
+* restlet-representation - All classes in the package org.restlet.representation.
+* restlet-resource - All classes in the package org.restlet.resource.
+* restlet-util - All classes in the package org.restlet.util.
 
 There is a problem with nodejs with this organization since there are some cyclic dependencies
 
