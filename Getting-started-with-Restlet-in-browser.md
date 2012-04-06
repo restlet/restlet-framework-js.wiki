@@ -5,6 +5,8 @@
 
 ## Using Restlet to make requests
 
+This section describes some use cases of Restlet JS in a browser.
+
 ### Executing a simple GET request and getting the result content as String.
 
     var clientResource = new ClientResource("/contact/1");
