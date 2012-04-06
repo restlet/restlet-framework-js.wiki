@@ -9,7 +9,7 @@ Here are the organization in modules for the Nodejs distribution of Restlet:
 * restlet-resource - All classes in the package org.restlet.resource.
 * restlet-util - All classes in the package org.restlet.util.
 
-There is a problem with nodejs with this organization since there are some cyclic dependencies. This mainly comes from modules restlet-engine, restlet-data and restlet-core.
+There is a problem with nodejs with this organization since there are some cyclic dependencies. This implies some partial module loading... This mainly comes from modules restlet-engine, restlet-data and restlet-core.
 
 Restlet-core only uses restlet-engine through the Client class that uses the Engine one:
 
@@ -38,6 +38,17 @@ Restlet-data only uses restlet-engine through the CacheDirective class and its s
         },
         (...)
     });
+
+For the latter cycle, this can be solved by putting the HeaderConstants class in the restlet-util module. The building classes need to be updates in order to support adding of a single class (include/exclude). Following snippet describes example of such approach:
+
+core=org.restlet
+data=org.restlet.data
+engine=org.restlet.engine,org.restlet.engine.adapter,org.restlet.engine.headers,org.restlet.engine.util
+engine.excludes=org.restlet.engine.headers.HeaderConstants
+representation=org.restlet.representation
+resource=org.restlet.resource
+util=org.restlet.util
+util.includes=org.restlet.engine.headers.HeaderConstants
 
 Here are some pointers regarding cyclic dependencies in Nodejs:
 
