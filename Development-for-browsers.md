@@ -1,3 +1,49 @@
+## Different profiles for browser support
+
+The Restlet JS support for browser provides several profiles:
+
+### Smallest profile
+
+Restlet core processing and basic and conneg headers.  Following headers are supported:
+
+* Accept
+* Accept-Language
+* Authorization (manual and base64-based HTTP BASIC authentication)
+* Content-Language
+* Content-Length
+* Content-Location
+* Content-Type
+* Cookie
+* Location
+* Set-Cookie and Set-Cookie2
+* WWW-Authenticate
+* X-HTTP-Method-Override
+
+### Small profile
+
+Smallest profile and caching support. Following additional headers are supported:
+
+* Cache-Control
+* Date
+* Host
+* Last-Modified
+* Referer
+* Server
+
+### Medium profile
+
+Small profile and conditional header support. Following additional headers are supported:
+
+* ETag
+* If-Match
+* If-Modified-Since
+* If-None-Match
+* If-Unmodified-Since
+
+### Maximum profile
+
+All headers are supported.
+
 ## Handling cross domain
 
 ### JSONP support
