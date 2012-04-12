@@ -8,6 +8,8 @@ This section provides some hints regarding Restlet processing usable for the dev
 
 TODO
 
+![Restlet client entities](http://farm8.staticflickr.com/7078/6924052954_c4faa0236f.jpg)
+
 ### Server-side support
 
 TODO
