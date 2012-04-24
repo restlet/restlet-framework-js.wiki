@@ -4,6 +4,8 @@ Documentations of Restlet JS, the Restlet port to JavaScript for browsers and No
 
 [Getting started within browsers](https://github.com/restlet/restlet-framework-js/wiki/Getting-started-with-Restlet-in-browser)
 
+[Getting started within Nodejs](https://github.com/restlet/restlet-framework-js/wiki/Getting-started-with-Restlet-in-nodejs)
+
 [Header support](https://github.com/restlet/restlet-framework-js/wiki/Restlet-header-support)
 
 ## Development documentations
