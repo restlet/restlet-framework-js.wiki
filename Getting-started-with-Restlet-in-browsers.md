@@ -5,7 +5,7 @@
 
 ## Using Restlet to make requests
 
-This section describes some use cases of Restlet JS in a browser.
+This section describes some use cases of Restlet Framework for JavaScript in a browser.
 
 ### Executing a simple GET request and getting the result content as String.
 
