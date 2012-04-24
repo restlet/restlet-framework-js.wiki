@@ -1,12 +1,12 @@
 ## Importing Restlet in the web page
 
-After having installed Nodejs and NPM, install from command line Restlet JS as described below:
+After having installed Node.js and NPM, install from command line Restlet Framework for JavaScript as described below:
 
     npm install restlet
 
 ## Using Restlet to make requests
 
-This section describes some use cases of Restlet JS in Nodejs.
+This section describes some use cases of Restlet/JS in Node.js.
 
 ### Executing a simple GET request and getting the result content as String.
 
