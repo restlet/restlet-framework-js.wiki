@@ -1,4 +1,6 @@
-## Sub-modules organization
+You can find here some specificities regarding the Restlet JS porting for Node.js.
+
+## Sub-modules organization ##
 
 Here are the organization in modules for the Nodejs distribution of Restlet:
 
@@ -54,3 +56,39 @@ Here are some pointers regarding cyclic dependencies in Nodejs:
 
 * [Circular Dependencies In Node] (http://carlwoodward.com/circular-dependencies-in-node)
 * [Node.js - module caching, partially done objects, and cyclical dependencies?](http://stackoverflow.com/questions/6288481/node-js-module-caching-partially-done-objects-and-cyclical-dependencies)
+
+## Resource attachment on routers ##
+
+* Possibility #1
+
+        var router = (...)
+        router.attach("/test", { method: "GET", "extensions": [ "json" ] }, function() {
+            (...)
+        });
+
+In this case, the function will automatically be added to the associated resource for the path if existing. In the other case, a new empty resource will be created with the function and added.
+
+* Possibility #2
+
+        var router = (...)
+        router.attachGet("/test", { "extensions": [ "json" ] }, function() {
+            (...)
+        });
+
+In this case, the function will automatically be added to the associated resource for the path if existing. In the other case, a new empty resource will be created with the function and added.
+
+* Possibility #3
+
+        var router = (...)
+        router.attachGet("/test", {
+            getRestletMethodsMapping: function() {
+                return {
+                    "myMethod": { method: "GET", "extensions": [ "json" ] }
+                };
+            },
+            myMethod: function() {
+            }
+            (...)
+        });
+
+In this case, the object will automatically be added as a resource for the path if existing after transforming it as a "true" Restlet resource.
