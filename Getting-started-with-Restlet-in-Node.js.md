@@ -90,7 +90,6 @@ This section describes some use cases of Restlet/JS with Node.js regarding serve
         //Inbound root
         var router = new restlet.Router();
 	router.attach("/test1/{id}", function(request, response) {
-            console.log("---> r1.handle");
             var attributes = request.getAttributes();
             for (var elt in attributes) {
                 console.log("elt = "+elt+" - value = "+attributes[elt]);
@@ -104,7 +103,6 @@ This section describes some use cases of Restlet/JS with Node.js regarding serve
 ### Serving JSON content
 
     router.attach("/test2", function(request, response) {
-        console.log("---> r2.handle");
         var obj = {id:"testid",name:"testname"};
         var repr = new restlet.representation.JsonRepresentation(obj);
         response.endWithRepresentation(repr);
@@ -117,7 +115,6 @@ Don't forget to install the `xmldom` module.
     var xmldom = require("xmldom");
     
     router.attach("/test3", function(request, response) {
-        console.log("---> r3.handle");
         var doc = new xmldom.DOMParser().parseFromString("<person/>");
         var personElement = doc.documentElement;
         var idElement = doc.createElement("id");
@@ -138,7 +135,6 @@ Don't forget to install the `xmldom` module.
 Example of processing using the JadeRepresentation class:
 
     router.attach("/test1/{id}", function(request, response) {
-        console.log("---> r1.handle");
         var model = {
             title: "A title",
             message: "A message"
@@ -165,9 +161,9 @@ Example of corresponding Jade template:
     router.attach("/test1/{id}", function(request, response) {
         console.log("---> r1.handle");
         pg.connect(conString, function(err, client) {
-	    client.query("select id, firstName, lastName from contacts", function(err, result) {
-               var repr = new restlet.representation.JsonRepresentation(result.rows);
-               response.endWithRepresentation(repr);
+            client.query("select id, firstName, lastName from contacts", function(err, result) {
+                var repr = new restlet.representation.JsonRepresentation(result.rows);
+                response.endWithRepresentation(repr);
             });
         });
     });
@@ -179,27 +175,27 @@ Example of processing using the JadeRepresentation class:
     router.attach("/test1/{id}", function(request, response) {
         console.log("---> r1.handle");
         pg.connect(conString, function(err, client) {
-	    client.query("select id, firstName, lastName from contacts", function(err, result) {
-               var model = {
-                   title: "List of contacts",
-                   contacts: result.rows
-               };
-               var repr = new restlet.representation.JadeRepresentation(
+            client.query("select id, firstName, lastName from contacts", function(err, result) {
+                var model = {
+                    title: "List of contacts",
+                    contacts: result.rows
+                };
+                var repr = new restlet.representation.JadeRepresentation(
                           "./templates/contacts.jade", model, restlet.data.MediaType.TEXT_HTML);
-               response.endWithRepresentation(repr);
+                response.endWithRepresentation(repr);
             });
         });
     });
 
 Example of corresponding Jade template:
 
-doctype 5
-html
-  head
-    title= title
-    link(rel='stylesheet', href='/stylesheets/style.css')
-  body
-    h1= title
-    ul
-      each contact in contacts
-        li #{contact.id} - #{contact.firstName} #{contact.lastName}
+    doctype 5
+    html
+      head
+        title= title
+        link(rel='stylesheet', href='/stylesheets/style.css')
+      body
+        h1= title
+        ul
+          each contact in contacts
+            li #{contact.id} - #{contact.firstName} #{contact.lastName}
