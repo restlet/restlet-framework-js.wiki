@@ -6,7 +6,7 @@ After having installed Node.js and NPM, install from command line Restlet Framew
 
 ## Using Restlet to make requests
 
-This section describes some use cases of Restlet/JS in Node.js.
+This section describes some use cases of Restlet/JS with Node.js regarding client side.
 
 ### Executing a simple GET request and getting the result content as String.
 
@@ -63,3 +63,143 @@ Using XML format for data:
         var obj = jsonRepresentation.getObject();
         (...)
     }, restlet.representation.MediaType.APPLICATION_JSON);
+
+## Using Restlet to serve requests
+
+This section describes some use cases of Restlet/JS with Node.js regarding server side.
+
+### Create a Restlet component
+
+    var component = new restlet.Component();
+    component.getServers().addProtocol(restlet.data.Protocol.HTTP, 8182);
+    
+    var application = restlet.Application.create(function() {
+        //Inbound root
+        var router = new restlet.Router();
+        (...)
+        return router;
+    });
+    
+    component.getDefaultHost().attachDefault(application);
+    
+    component.start();
+
+### Attach processing for paths
+
+    var application = restlet.Application.create(function() {
+        //Inbound root
+        var router = new restlet.Router();
+	router.attach("/test1/{id}", function(request, response) {
+            console.log("---> r1.handle");
+            var attributes = request.getAttributes();
+            for (var elt in attributes) {
+                console.log("elt = "+elt+" - value = "+attributes[elt]);
+            }
+            var repr = new restlet.representation.StringRepresentation("<html><body>This is a test!</body></html>");
+            response.endWithRepresentation(repr);
+	});
+        return router;
+    });
+
+### Serving JSON content
+
+    router.attach("/test2", function(request, response) {
+        console.log("---> r2.handle");
+        var obj = {id:"testid",name:"testname"};
+        var repr = new restlet.representation.JsonRepresentation(obj);
+        response.endWithRepresentation(repr);
+    });
+
+### Serving XML content
+
+Don't forget to install the `xmldom` module.
+
+    var xmldom = require("xmldom");
+    
+    router.attach("/test3", function(request, response) {
+        console.log("---> r3.handle");
+        var doc = new xmldom.DOMParser().parseFromString("<person/>");
+        var personElement = doc.documentElement;
+        var idElement = doc.createElement("id");
+        personElement.appendChild(idElement);
+        var textIdElement = doc.createTextNode("testid");
+        idElement.appendChild(textIdElement);
+        var nameElement = doc.createElement("name");
+        personElement.appendChild(nameElement);
+        var textNameElement = doc.createTextNode("testname");
+        nameElement.appendChild(textNameElement);
+
+        var repr = new restlet.representation.DomRepresentation(doc);
+        response.endWithRepresentation(repr);
+    });
+
+### Using Jade templates
+
+Example of processing using the JadeRepresentation class:
+
+    router.attach("/test1/{id}", function(request, response) {
+        console.log("---> r1.handle");
+        var model = {
+            title: "A title",
+            message: "A message"
+        };
+        var repr = new restlet.representation.JadeRepresentation(
+                          "./templates/test.jade", model, restlet.data.MediaType.TEXT_HTML);
+        response.endWithRepresentation(repr);
+    });
+
+Example of corresponding Jade template:
+
+    doctype 5
+    html
+      head
+        title= title
+        link(rel='stylesheet', href='/stylesheets/style.css')
+      body
+        h1= title
+        p Welcome to #{title}
+        p= message
+
+### Using asynchronous processing
+
+    router.attach("/test1/{id}", function(request, response) {
+        console.log("---> r1.handle");
+        pg.connect(conString, function(err, client) {
+	    client.query("select id, firstName, lastName from contacts", function(err, result) {
+               var repr = new restlet.representation.JsonRepresentation(result.rows);
+               response.endWithRepresentation(repr);
+            });
+        });
+    });
+
+### Using asynchronous processing with Jade templates
+
+Example of processing using the JadeRepresentation class:
+
+    router.attach("/test1/{id}", function(request, response) {
+        console.log("---> r1.handle");
+        pg.connect(conString, function(err, client) {
+	    client.query("select id, firstName, lastName from contacts", function(err, result) {
+               var model = {
+                   title: "List of contacts",
+                   contacts: result.rows
+               };
+               var repr = new restlet.representation.JadeRepresentation(
+                          "./templates/contacts.jade", model, restlet.data.MediaType.TEXT_HTML);
+               response.endWithRepresentation(repr);
+            });
+        });
+    });
+
+Example of corresponding Jade template:
+
+doctype 5
+html
+  head
+    title= title
+    link(rel='stylesheet', href='/stylesheets/style.css')
+  body
+    h1= title
+    ul
+      each contact in contacts
+        li #{contact.id} - #{contact.firstName} #{contact.lastName}
