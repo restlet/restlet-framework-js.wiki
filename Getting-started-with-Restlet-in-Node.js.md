@@ -96,7 +96,7 @@ This section describes some use cases of Restlet/JS with Node.js regarding serve
             }
             var repr = new restlet.representation.StringRepresentation("<html><body>This is a test!</body></html>");
             response.endWithRepresentation(repr);
-	});
+        });
         return router;
     });
 
