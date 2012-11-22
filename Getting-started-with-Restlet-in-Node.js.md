@@ -89,7 +89,7 @@ This section describes some use cases of Restlet/JS with Node.js regarding serve
     var application = restlet.Application.create(function() {
         //Inbound root
         var router = new restlet.Router();
-	router.attach("/test1/{id}", function(request, response) {
+        router.attach("/test1/{id}", function(request, response) {
             var attributes = request.getAttributes();
             for (var elt in attributes) {
                 console.log("elt = "+elt+" - value = "+attributes[elt]);
