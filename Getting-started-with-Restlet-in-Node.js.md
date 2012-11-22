@@ -159,7 +159,6 @@ Example of corresponding Jade template:
 ### Using asynchronous processing
 
     router.attach("/test1/{id}", function(request, response) {
-        console.log("---> r1.handle");
         pg.connect(conString, function(err, client) {
             client.query("select id, firstName, lastName from contacts", function(err, result) {
                 var repr = new restlet.representation.JsonRepresentation(result.rows);
@@ -173,7 +172,6 @@ Example of corresponding Jade template:
 Example of processing using the JadeRepresentation class:
 
     router.attach("/test1/{id}", function(request, response) {
-        console.log("---> r1.handle");
         pg.connect(conString, function(err, client) {
             client.query("select id, firstName, lastName from contacts", function(err, result) {
                 var model = {
